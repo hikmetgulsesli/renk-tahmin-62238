@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-dim": "#ff716a",
+                    "outline-variant": "#40485d",
+                    "on-surface-variant": "#a3aac4",
+                    "on-primary-fixed-variant": "#006544",
+                    "on-surface": "#dee5ff",
+                    "error-dim": "#d7383b",
+                    "secondary-fixed": "#ffc3be",
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#ffdbd8",
+                    "on-secondary": "#490005",
+                    "secondary-fixed-dim": "#ffafa9",
+                    "on-error": "#490006",
+                    "on-tertiary-fixed-variant": "#00377b",
+                    "on-primary-container": "#002919",
+                    "surface-container": "#0f1930",
+                    "tertiary-fixed": "#8ab0ff",
+                    "on-background": "#dee5ff",
+                    "secondary": "#ff716a",
+                    "primary": "#69f6b8",
+                    "on-secondary-fixed-variant": "#a50318",
+                    "on-primary": "#005a3c",
+                    "primary-dim": "#58e7ab",
+                    "outline": "#6d758c",
+                    "background": "#060e20",
+                    "primary-container": "#06b77f",
+                    "error-container": "#9f0519",
+                    "tertiary-container": "#4388fd",
+                    "tertiary-dim": "#699cff",
+                    "on-tertiary-container": "#000311",
+                    "surface-container-low": "#091328",
+                    "surface": "#060e20",
+                    "inverse-surface": "#faf8ff",
+                    "on-error-container": "#ffa8a3",
+                    "inverse-on-surface": "#4d556b",
+                    "on-tertiary-fixed": "#00163b",
+                    "surface-variant": "#192540",
+                    "surface-dim": "#060e20",
+                    "inverse-primary": "#006d4a",
+                    "error": "#ff716c",
+                    "surface-container-high": "#141f38",
+                    "on-primary-fixed": "#00452d",
+                    "tertiary": "#699cff",
+                    "on-secondary-fixed": "#70000c",
+                    "surface-bright": "#1f2b49",
+                    "tertiary-fixed-dim": "#73a2ff",
+                    "surface-container-highest": "#192540",
+                    "primary-fixed": "#69f6b8",
+                    "primary-fixed-dim": "#58e7ab",
+                    "secondary-container": "#a80619",
+                    "surface-tint": "#69f6b8",
+                    "on-tertiary": "#001e4a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(31, 43, 73, 0.6);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen flex flex-col items-center justify-center overflow-hidden">
+<!-- TopAppBar Fragment - Reduced for Error State Focus -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-[#091328]">
+<div class="text-xl font-headline font-bold text-primary tracking-tight">Renk Tahmin Oyunu</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined hover:opacity-80 transition-opacity cursor-pointer">favorite</span>
+<span class="material-symbols-outlined hover:opacity-80 transition-opacity cursor-pointer">star</span>
+<span class="material-symbols-outlined hover:opacity-80 transition-opacity cursor-pointer">local_fire_department</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative w-full max-w-4xl px-6 flex flex-col items-center text-center">
+<!-- Abstract Color "Leak" Illustration -->
+<div class="relative mb-12 w-full flex justify-center">
+<!-- Background glow effect -->
+<div class="absolute inset-0 bg-secondary blur-[120px] opacity-10 rounded-full scale-150"></div>
+<div class="relative z-10 grid grid-cols-3 gap-4 md:gap-8">
+<!-- Asymmetric Color Blocks representing the 'Missing' data -->
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-xl bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center opacity-40">
+<span class="material-symbols-outlined text-4xl text-outline-variant">texture</span>
+</div>
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-full bg-secondary-container/40 flex items-center justify-center border-2 border-dashed border-secondary-dim/30 animate-pulse">
+<span class="material-symbols-outlined text-5xl text-secondary-dim">question_mark</span>
+</div>
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-xl bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center opacity-40">
+<span class="material-symbols-outlined text-4xl text-outline-variant">palette</span>
+</div>
+</div>
+<!-- Error Code Float -->
+<div class="absolute -top-12 right-1/4 glass-panel px-4 py-2 rounded-full border border-outline-variant/10 shadow-xl">
+<span class="font-headline text-secondary-dim font-bold tracking-widest text-sm uppercase">HATA 404</span>
+</div>
+</div>
+<!-- Typography Content -->
+<div class="space-y-6 z-20">
+<h1 class="text-4xl md:text-6xl font-headline font-bold text-on-surface leading-tight">
+                Bu rengi <span class="text-secondary-dim">bulamadık!</span>
+</h1>
+<p class="max-w-md mx-auto text-on-surface-variant text-lg leading-relaxed">
+                Görünüşe göre spektrumun bu kısmı henüz keşfedilmemiş veya veri tabanımızda bir kırılma yaşandı. Lütfen ana laboratuvara dönün.
+            </p>
+</div>
+<!-- Call to Action -->
+<div class="mt-12 flex flex-col md:flex-row gap-4 items-center">
+<button class="group px-8 py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold rounded-xl flex items-center gap-3 transition-all scale-100 active:scale-95 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">home</span>
+                Ana Menüye Dön
+            </button>
+<button class="px-8 py-4 bg-surface-container-highest border border-primary/20 text-primary font-medium rounded-xl hover:bg-surface-bright transition-colors active:scale-95">
+                Hata Bildir
+            </button>
+</div>
+<!-- Hex Specimen Fragment Decoration -->
+<div class="mt-24 opacity-20 pointer-events-none select-none overflow-hidden whitespace-nowrap">
+<div class="flex gap-8 text-outline-variant font-headline text-2xl font-bold uppercase tracking-tighter">
+<span>#060E20</span>
+<span>#69F6B8</span>
+<span>#FF716A</span>
+<span>#192540</span>
+<span>#699CFF</span>
+<span>#000000</span>
+<span>#FFFFFF</span>
+<span>#DEE5FF</span>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell Suppression (As per mandate: Task-Focused screens with Back/Close intent) -->
+<!-- We omit the BottomNavBar here to focus the user on the error recovery action -->
+<!-- Backdrop Decorative Elements -->
+<div class="fixed top-[-10%] right-[-5%] w-[40vw] h-[40vw] bg-tertiary/5 rounded-full blur-[150px] -z-10"></div>
+<div class="fixed bottom-[-15%] left-[-10%] w-[50vw] h-[50vw] bg-secondary/5 rounded-full blur-[180px] -z-10"></div>
+</body></html>

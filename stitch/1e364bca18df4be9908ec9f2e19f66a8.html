@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skor Geçmişi - Renk Tahmin Oyunu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-dim": "#ff716a",
+                        "outline-variant": "#40485d",
+                        "on-surface-variant": "#a3aac4",
+                        "on-primary-fixed-variant": "#006544",
+                        "on-surface": "#dee5ff",
+                        "error-dim": "#d7383b",
+                        "secondary-fixed": "#ffc3be",
+                        "surface-container-lowest": "#000000",
+                        "on-secondary-container": "#ffdbd8",
+                        "on-secondary": "#490005",
+                        "secondary-fixed-dim": "#ffafa9",
+                        "on-error": "#490006",
+                        "on-tertiary-fixed-variant": "#00377b",
+                        "on-primary-container": "#002919",
+                        "surface-container": "#0f1930",
+                        "tertiary-fixed": "#8ab0ff",
+                        "on-background": "#dee5ff",
+                        "secondary": "#ff716a",
+                        "primary": "#69f6b8",
+                        "on-secondary-fixed-variant": "#a50318",
+                        "on-primary": "#005a3c",
+                        "primary-dim": "#58e7ab",
+                        "outline": "#6d758c",
+                        "background": "#060e20",
+                        "primary-container": "#06b77f",
+                        "error-container": "#9f0519",
+                        "tertiary-container": "#4388fd",
+                        "tertiary-dim": "#699cff",
+                        "on-tertiary-container": "#000311",
+                        "surface-container-low": "#091328",
+                        "surface": "#060e20",
+                        "inverse-surface": "#faf8ff",
+                        "on-error-container": "#ffa8a3",
+                        "inverse-on-surface": "#4d556b",
+                        "on-tertiary-fixed": "#00163b",
+                        "surface-variant": "#192540",
+                        "surface-dim": "#060e20",
+                        "inverse-primary": "#006d4a",
+                        "error": "#ff716c",
+                        "surface-container-high": "#141f38",
+                        "on-primary-fixed": "#00452d",
+                        "tertiary": "#699cff",
+                        "on-secondary-fixed": "#70000c",
+                        "surface-bright": "#1f2b49",
+                        "tertiary-fixed-dim": "#73a2ff",
+                        "surface-container-highest": "#192540",
+                        "primary-fixed": "#69f6b8",
+                        "primary-fixed-dim": "#58e7ab",
+                        "secondary-container": "#a80619",
+                        "surface-tint": "#69f6b8",
+                        "on-tertiary": "#001e4a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #060e20;
+            color: #dee5ff;
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="bg-[#060e20] text-[#69f6b8] font-['Space_Grotesk'] tracking-tight docked full-width top-0 bg-[#091328] flat no shadows flex justify-between items-center w-full px-6 py-4 sticky z-40">
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-highest text-primary scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold text-[#69f6b8]">Skor Geçmişi</h1>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-[#a3aac4] hover:opacity-80 transition-opacity cursor-pointer">favorite</span>
+<span class="material-symbols-outlined text-[#a3aac4] hover:opacity-80 transition-opacity cursor-pointer">star</span>
+<span class="material-symbols-outlined text-[#69f6b8] hover:opacity-80 transition-opacity cursor-pointer">local_fire_department</span>
+</div>
+</header>
+<main class="w-full max-w-4xl px-4 py-8 md:py-12 mb-20">
+<!-- Dashboard Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex flex-col gap-2">
+<span class="text-on-surface-variant text-sm font-label uppercase tracking-widest">En Yüksek Skor</span>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl hero-font font-bold text-primary">12,450</span>
+<span class="text-primary-container text-xs font-medium">Top %2</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex flex-col gap-2">
+<span class="text-on-surface-variant text-sm font-label uppercase tracking-widest">Oynanan Oyun</span>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl hero-font font-bold text-tertiary">142</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex flex-col gap-2">
+<span class="text-on-surface-variant text-sm font-label uppercase tracking-widest">Doğruluk Oranı</span>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl hero-font font-bold text-secondary">84%</span>
+</div>
+</div>
+</div>
+<!-- History Table Section -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden shadow-2xl shadow-black/40">
+<div class="px-6 py-4 bg-surface-container-high border-b border-outline-variant/10 flex justify-between items-center">
+<h2 class="hero-font font-semibold text-lg text-on-surface">Son 10 Oyun</h2>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+<span>Tümü</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-on-surface-variant text-xs uppercase tracking-widest font-label border-b border-outline-variant/10">
+<th class="px-6 py-4 font-semibold">Tarih</th>
+<th class="px-6 py-4 font-semibold text-center">Zorluk</th>
+<th class="px-6 py-4 font-semibold text-right">Skor</th>
+<th class="px-6 py-4 font-semibold text-right">Doğru/Yanlış</th>
+<th class="px-6 py-4 font-semibold text-right">Verimlilik</th>
+</tr>
+</thead>
+<tbody class="text-on-surface divide-y divide-outline-variant/5">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-variant/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-medium">12 Haz 2024</span>
+<span class="text-xs text-on-surface-variant">14:20</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary text-xs font-semibold">Uzman</span>
+</td>
+<td class="px-6 py-5 text-right hero-font font-bold text-primary">2,450</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 font-mono text-sm">
+<span class="text-primary">12</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary">3</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-primary" style="width: 80%;"></div>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Zebra) -->
+<tr class="bg-surface-container/30 hover:bg-surface-variant/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-medium">11 Haz 2024</span>
+<span class="text-xs text-on-surface-variant">09:15</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-primary text-xs font-semibold">Kolay</span>
+</td>
+<td class="px-6 py-5 text-right hero-font font-bold text-primary">850</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 font-mono text-sm">
+<span class="text-primary">15</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary">0</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-primary" style="width: 100%;"></div>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-variant/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-medium">10 Haz 2024</span>
+<span class="text-xs text-on-surface-variant">22:45</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-tertiary-container/20 text-tertiary text-xs font-semibold">Orta</span>
+</td>
+<td class="px-6 py-5 text-right hero-font font-bold text-primary">1,120</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 font-mono text-sm">
+<span class="text-primary">8</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary">5</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-primary" style="width: 60%;"></div>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container/30 hover:bg-surface-variant/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-medium">09 Haz 2024</span>
+<span class="text-xs text-on-surface-variant">18:10</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-secondary-container/20 text-secondary text-xs font-semibold">Uzman</span>
+</td>
+<td class="px-6 py-5 text-right hero-font font-bold text-primary">3,100</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 font-mono text-sm">
+<span class="text-primary">18</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary">2</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-primary" style="width: 90%;"></div>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-variant/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-medium">08 Haz 2024</span>
+<span class="text-xs text-on-surface-variant">12:30</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 rounded-full bg-primary-container/20 text-primary text-xs font-semibold">Kolay</span>
+</td>
+<td class="px-6 py-5 text-right hero-font font-bold text-primary">720</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-1 font-mono text-sm">
+<span class="text-primary">12</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary">1</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="w-16 h-1.5 bg-surface-container-highest rounded-full ml-auto overflow-hidden">
+<div class="h-full bg-primary" style="width: 92%;"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-surface-container-high/50 text-center">
+<button class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium flex items-center justify-center gap-2 mx-auto">
+                    Daha Fazla Göster
+                    <span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+<!-- SideNavBar (Hidden on Mobile) -->
+<nav class="hidden md:flex fixed left-0 top-0 h-full z-50 flex flex-col p-6 bg-[#091328]/95 backdrop-blur-xl h-full w-72 rounded-r-[3rem] shadow-2xl shadow-[#000000]/50 font-['Inter'] font-medium">
+<div class="mb-12 mt-4 px-2">
+<span class="text-2xl font-black text-[#69f6b8]">Gözlemci</span>
+<p class="text-on-surface-variant text-xs uppercase tracking-widest mt-1">Seviye 12 Renk Uzmanı</p>
+</div>
+<div class="flex flex-col gap-2 flex-grow">
+<a class="flex items-center gap-4 px-6 py-4 text-[#a3aac4] hover:text-white hover:bg-[#192540] transition-colors rounded-full active:scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined">videogame_asset</span>
+<span>Oyna</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-[#a3aac4] hover:text-white hover:bg-[#192540] transition-colors rounded-full active:scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span>Sıralama</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-[#a3aac4] hover:text-white hover:bg-[#192540] transition-colors rounded-full active:scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Ayarlar</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-4 text-[#69f6b8] bg-[#192540] rounded-full active:scale-[0.98] transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Geçmiş</span>
+</a>
+</div>
+<div class="mt-auto p-4 bg-surface-container-highest/50 rounded-2xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Kullanıcı_42</span>
+<span class="text-[10px] text-on-surface-variant">Üye Tarihi: 2024</span>
+</div>
+</div>
+</nav>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-8 pt-4 bg-[#060e20]/80 backdrop-blur-md docked full-width bottom-0 rounded-t-[3rem] font-['Inter'] text-[10px] uppercase tracking-widest">
+<button class="flex flex-col items-center justify-center text-[#a3aac4] hover:text-white active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl mb-1">lightbulb</span>
+<span>İpucu</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#a3aac4] hover:text-white active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl mb-1">skip_next</span>
+<span>Pas Geç</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary-dim hover:text-white active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined text-2xl mb-1">logout</span>
+<span>Çıkış</span>
+</button>
+</nav>
+</body></html>

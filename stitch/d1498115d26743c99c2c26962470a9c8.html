@@ -1,0 +1,268 @@
+# Renk Tahmin Oyunu — Ürün Gereksinimleri Dokümanı (PRD)
+
+## 1. Proje Özeti
+
+**Proje Adı:** renk-tahmin-62238
+**Platform:** Web (Responsive — masaüstü ve mobil)
+**Tür:** Tek Sayfa Uygulaması (SPA) — Eğitici/Bulmaca Oyunu
+
+Renk Tahmin Oyunu, oyunculara bir hex renk kodu (örn. `#4A90D9`) gösterir ve 3 renk seçeneğinden hangisinin bu koda karşılık geldiğini bulmalarını ister. Doğru tahminler skor kazandırır, yanlış tahminlerde ceza uygulanır. Oyuncular zorluk seviyesi seçerek oyun deneyimini ayarlayabilir.
+
+### Hedefler
+- Eğlenceli ve eğitici bir renk algılama oyunu sunmak
+- Web standartlarına uygun, hızlı ve erişilebilir bir deneyim sağlamak
+- Yüksek tekrar oynanabilirlik ( skor takibi, zorluk seviyeleri )
+- Türkçe arayüz ile yerel kullanıcı kitlesine hitap etmek
+
+## 2. Hedef Kitle
+- Renk algısını geliştirmek isteyen tasarımcı adayları
+- Eğlenceli bulmaca arayan casual oyuncular
+- Front-end geliştiriciler (hex kodları öğrenmek/pratik yapmak için)
+- 12+ yaş grubu
+
+## 3. Teknik Gereksinimler
+
+### Stack
+| Katman | Teknoloji |
+|--------|-----------|
+| Framework | React 18 |
+| Build Tool | Vite |
+| Stil | Tailwind CSS |
+| State | React useState/useReducer (ek kütüphane gereksiz) |
+| Depolama | localStorage (skorlar, ayarlar) |
+| Test | Vitest + React Testing Library |
+
+### Performans
+- İlk yükleme < 2 saniye
+- Animasyonlar 60fps (CSS transitions/transforms, requestAnimationFrame)
+- Lighthouse Performance skoru > 90
+
+### Tarayıcı Desteği
+- Chrome/Edge (son 2 versiyon)
+- Firefox (son 2 versiyon)
+- Safari (son 2 versiyon)
+- Mobil tarayıcılar (iOS Safari, Chrome Android)
+
+### Responsive Tasarım
+- Masaüstü: 1024px+
+- Tablet: 768px–1023px
+- Mobil: 320px–767px
+
+## 4. Fonksiyonel Gereksinimler
+
+### FR-01: Oyun Mekaniği
+- Sistem rastgele bir hex renk kodu üretir ve ekranda gösterir
+- 3 renk seçeneği sunulur (1 doğru, 2 yanlış)
+- Doğru tahmin → +puan, yanlış tahmin → hayat kaybı
+- Her zorluk seviyesinde farklı puan çarpanı uygulanır
+
+### FR-02: Skor Sistemi
+- Doğru tahmin: zorluk çarpanı × base puan
+- Seri bonusu: ardışık doğru cevaplar ekstra puan verir (combo × 10)
+- En yüksek skor localStorage'da saklanır
+- Mevcut oturum skoru gerçek zamanlı gösterilir
+
+### FR-03: Zorluk Seviyeleri
+| Seviye | Açıklama | Renk Mesafesi | Çarpan |
+|--------|----------|---------------|--------|
+| Kolay | Yaygın, kolay ayırt edilen renkler | Yüksek (>120 ΔE) | ×1 |
+| Orta | Orta tonlar, benzer renk aileleri | Orta (60–120 ΔE) | ×2 |
+| Zor | Subtle farklar, yakın tonlar | Düşük (<60 ΔE) | ×3 |
+
+### FR-04: Hayat Sistemi
+- Başlangıç: 3 hayat (kalp ikonu)
+- Yanlış cevap: 1 hayat kaybı
+- Hayat bittiğinde oyun sona erer → Sonuç Ekranı
+
+### FR-05: Zorluk Seçimi
+- Oyuncu oyun başlamadan önce zorluk seviyesi seçer
+- Seçim Ana Menü'den yapılır
+- Oyun sırasında değiştirilemez (oyun bitiminde tekrar seçilebilir)
+
+### FR-06: Ayarlar
+- Ses efektleri açma/kapama
+- Animasyon açma/kapama
+- Skor geçmişi temizleme
+- Oyun istatistikleri görüntüleme
+
+### FR-07: Skor Geçmişi
+- Son 10 oyun skoru localStorage'da saklanır
+- Tarih, skor, zorluk seviyesi ve doğru/yanlış sayısı kaydedilir
+- Skor tablosu Ayarlar'dan erişilebilir
+
+## 5. Oyun Durum Makinesi (State Machine)
+
+```
+[MENU] → "Oyna" → [DIFFICULTY_SELECT] → seçim → [PLAYING]
+[PLAYING] → doğru → [PLAYING] (soru yenilenir, skor artar)
+[PLAYING] → yanlış (hayat > 0) → [PLAYING] (hayat azalır, soru yenilenir)
+[PLAYING] → yanlış (hayat = 0) → [GAME_OVER]
+[GAME_OVER] → "Tekrar Oyna" → [DIFFICULTY_SELECT]
+[GAME_OVER] → "Ana Menü" → [MENU]
+[MENU] → "Ayarlar" → [SETTINGS]
+[SETTINGS] → "Geri" → [MENU]
+```
+
+**State'ler:** `MENU`, `DIFFICULTY_SELECT`, `PLAYING`, `GAME_OVER`, `SETTINGS`
+
+**window.game Exposure:** Oyun state'i `window.game` üzerinden erişilebilir olmalıdır:
+```js
+window.game = {
+  state: 'PLAYING',
+  score: 150,
+  lives: 2,
+  combo: 3,
+  difficulty: 'medium',
+  currentHex: '#4A90D9',
+  correctAnswers: 7,
+  wrongAnswers: 1
+}
+```
+
+## 6. UI/UX Gereksinimleri
+
+### Genel Prensipler
+- Modern, temiz ve minimalist tasarım
+- Koyu tema varsayılan (açık tema opsiyonel)
+- Yumuşak gölgeler ve border-radius
+- Renk seçenekleri büyük ve dokunmatik-dostu (minimum 80px yükseklik)
+- Animasyonlar: doğru cevap → yeşil parıltı, yanlış → kırmızı sallantı
+- Hex kodu büyük ve okunabilir font ile gösterilmeli
+
+### Renk Üretme Algoritması
+- Gerçekçi hex kodları üretmek için HSL uzayında çalışılmalı
+- Yanlış seçenekler, zorluk seviyesine göre ΔE mesafesi kadar uzakta olmalı
+- Kolay: tamamen farklı renk ailesi
+- Orta: aynı aile, farklı ton
+- Zor: çok yakın tonlar
+
+## 7. Ekranlar
+
+### Ekran 1: Ana Menü
+- Logo/başlık: "Renk Tahmin"
+- "Oyna" butonu (ana CTA)
+- "Ayarlar" butonu
+- En yüksek skor gösterimi
+- Basit arka plan animasyonu (renk geçişleri)
+
+### Ekran 2: Zorluk Seçimi
+- 3 zorluk kartı: Kolay, Orta, Zor
+- Her kart: isim, açıklama, çarpan bilgisi
+- Hover/select animasyonu
+- "Geri" butonu
+
+### Ekran 3: Oyun Ekranı
+- Üst bar: skor, hayat (kalpler), combo, zorluk etiketi
+- Merkez: hex kodu (büyük font)
+- Alt: 3 renk seçenek kartı (büyük renk kutuları)
+- Doğru/yanlış animasyon feedback
+- Süre göstergesi (isteğe bağlı)
+
+### Ekran 4: Sonuç Ekranı
+- Final skor (büyük, animasyonlu sayaç)
+- İstatistikler: doğru/yanlış sayısı, en uzun seri, zorluk
+- En yüksek skor karşılaştırması (yeni rekor göstergesi)
+- "Tekrar Oyna" butonu
+- "Ana Menü" butonu
+
+### Ekran 5: Ayarlar
+- Ses efektleri toggle
+- Animasyon toggle
+- "Skor Geçmişi" butonu
+- "Skorları Temizle" butonu (onay dialog ile)
+- "Geri" butonu
+
+### Ekran 6: Skor Geçmişi
+- Son 10 oyun listesi (tarih, skor, zorluk, doğru/yanlış)
+- Tablo formatında
+- "Geri" butonu
+
+### Ekran 7: 404 / Hata Sayfası
+- Oyun temalı hata mesajı ("Bu rengi bulamadık!")
+- "Ana Menüye Dön" butonu
+- Eğlenceli renk temalı görsel
+
+### Ekran 8: Boş Durum (Skor yok)
+- Hiç oyun oynanmadığında gösterilen boş durum mesajı
+- İllüstrasyon + "Henüz oyun oynamadınız" metni
+- "Hemen Oyna" CTA butonu
+
+## 8. Dosya Yapısı
+
+```
+src/
+├── main.jsx
+├── App.jsx
+├── components/
+│   ├── Menu/
+│   │   └── MainMenu.jsx
+│   ├── Difficulty/
+│   │   └── DifficultySelect.jsx
+│   ├── Game/
+│   │   ├── GameScreen.jsx
+│   │   ├── HexDisplay.jsx
+│   │   ├── ColorOptions.jsx
+│   │   ├── ScoreBar.jsx
+│   │   └── FeedbackOverlay.jsx
+│   ├── Results/
+│   │   └── ResultsScreen.jsx
+│   ├── Settings/
+│   │   ├── SettingsPanel.jsx
+│   │   └── ScoreHistory.jsx
+│   └── common/
+│       ├── Button.jsx
+│       ├── Card.jsx
+│       └── Modal.jsx
+├── hooks/
+│   ├── useGameState.js
+│   ├── useScore.js
+│   └── useSettings.js
+├── utils/
+│   ├── colorGenerator.js
+│   ├── scoring.js
+│   └── storage.js
+├── constants/
+│   └── gameConfig.js
+└── styles/
+    └── index.css
+```
+
+## 9. Ses Efektleri
+- Doğru cevap: kısa tatmin edici "ding" sesi
+- Yanlış cevap: yumuşak "buzz" sesi
+- Oyun sonu: fanfar (kazanma) / düşük ton (kaybetme)
+- Buton hover/tıklama: hafif UI sesleri
+- Tüm sesler Web Audio API ile üretilebilir (harici dosya gereksiz)
+
+## 10. Non-Fonksiyonel Gereksinimler
+
+### Performans
+- Sayfa yükleme < 2sn (3G'de bile)
+- Renk oluşturma < 16ms (animasyonu engellememeli)
+- Bundle size < 200KB gzipped
+
+### Erişilebilirlik
+- WCAG 2.1 AA uyumlu
+- Renk körlüğü modu: renk yanına hex adı ve RGB değerleri gösterme opsiyonu
+- Klavye navigasyonu (1/2/3 tuşları ile seçim)
+- Ekran okuyucu desteği (aria-label)
+
+### Güvenlik
+- XSS koruması (React default)
+- localStorage verisi sanitize edilmeli
+
+### Analiz
+- window.game state exposure (debug/test için)
+
+## Ekranlar (Screens)
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Menü | menu | Logo, "Oyna" butonu, "Ayarlar" butonu, en yüksek skor |
+| 2 | Zorluk Seçimi | selection | Kolay/Orta/Zor kartları, açıklama ve çarpan bilgisi |
+| 3 | Oyun Ekranı | game | Hex kodu gösterimi, 3 renk seçeneği, skor barı, hayat göstergesi, combo |
+| 4 | Sonuç Ekranı | results | Final skor, istatistikler, rekor karşılaştırması, "Tekrar Oyna" / "Ana Menü" |
+| 5 | Ayarlar | settings | Ses/animasyon toggle'ları, skor geçmişi butonu, skorları temizleme |
+| 6 | Skor Geçmişi | list-view | Son 10 oyunun tablosu (tarih, skor, zorluk, doğru/yanlış) |
+| 7 | 404 / Hata | error | Oyun temalı hata mesajı, "Ana Menüye Dön" butonu |
+| 8 | Boş Durum | empty-state | Oyun oynanmadığında boş skor geçmişi mesajı ve "Hemen Oyna" CTA |
